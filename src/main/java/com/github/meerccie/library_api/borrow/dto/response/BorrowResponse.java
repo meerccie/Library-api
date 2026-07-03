@@ -1,0 +1,20 @@
+package com.github.meerccie.library_api.borrow.dto.response;
+
+import java.time.LocalDate;
+
+import com.github.meerccie.library_api.common.constant.BorrowStatus;
+
+public record BorrowResponse(
+
+        Long id,
+        Long memberId,
+        String memberName,
+        Long bookId,
+        String bookTitle,
+        String accessionNumber,
+        LocalDate borrowDate,
+        LocalDate dueDate,
+        BorrowStatus status
+
+) {
+}
