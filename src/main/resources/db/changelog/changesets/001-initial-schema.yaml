@@ -1,0 +1,267 @@
+databaseChangeLog:
+- changeSet:
+    id: 1784393609518-1
+    author: amher (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: authorsPK
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: email
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: first_name
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: last_name
+            type: VARCHAR(255)
+        tableName: authors
+- changeSet:
+    id: 1784393609518-2
+    author: amher (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: book_copiesPK
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: accession_number
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: damaged
+            type: BOOLEAN
+        - column:
+            constraints:
+              nullable: false
+            name: book_id
+            type: BIGINT
+        tableName: book_copies
+- changeSet:
+    id: 1784393609518-3
+    author: amher (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: booksPK
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: book_code
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: published_year
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: title
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: author_id
+            type: BIGINT
+        tableName: books
+- changeSet:
+    id: 1784393609518-4
+    author: amher (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: borrowsPK
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: borrow_date
+            type: date
+        - column:
+            constraints:
+              nullable: false
+            name: due_date
+            type: date
+        - column:
+            name: return_date
+            type: date
+        - column:
+            constraints:
+              nullable: false
+            name: status
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: book_copy_id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: member_id
+            type: BIGINT
+        tableName: borrows
+- changeSet:
+    id: 1784393609518-5
+    author: amher (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: membersPK
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: email
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: first_name
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: last_name
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: membership_number
+            type: VARCHAR(255)
+        tableName: members
+- changeSet:
+    id: 1784393609518-6
+    author: amher (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: email
+        constraintName: UC_AUTHORSEMAIL_COL
+        tableName: authors
+- changeSet:
+    id: 1784393609518-7
+    author: amher (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: book_code
+        constraintName: UC_BOOKSBOOK_CODE_COL
+        tableName: books
+- changeSet:
+    id: 1784393609518-8
+    author: amher (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: accession_number
+        constraintName: UC_BOOK_COPIESACCESSION_NUMBER_COL
+        tableName: book_copies
+- changeSet:
+    id: 1784393609518-9
+    author: amher (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: email
+        constraintName: UC_MEMBERSEMAIL_COL
+        tableName: members
+- changeSet:
+    id: 1784393609518-10
+    author: amher (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: membership_number
+        constraintName: UC_MEMBERSMEMBERSHIP_NUMBER_COL
+        tableName: members
+- changeSet:
+    id: 1784393609518-11
+    author: amher (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: member_id
+        baseTableName: borrows
+        constraintName: FK6x79o2rfd26tuo5wenxfgxjcw
+        deferrable: false
+        initiallyDeferred: false
+        referencedColumnNames: id
+        referencedTableName: members
+        validate: true
+- changeSet:
+    id: 1784393609518-12
+    author: amher (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: author_id
+        baseTableName: books
+        constraintName: FKfjixh2vym2cvfj3ufxj91jem7
+        deferrable: false
+        initiallyDeferred: false
+        referencedColumnNames: id
+        referencedTableName: authors
+        validate: true
+- changeSet:
+    id: 1784393609518-13
+    author: amher (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: book_id
+        baseTableName: book_copies
+        constraintName: FKhlawea8y2e2dv0ta58vc6f5nr
+        deferrable: false
+        initiallyDeferred: false
+        referencedColumnNames: id
+        referencedTableName: books
+        validate: true
+- changeSet:
+    id: 1784393609518-14
+    author: amher (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: book_copy_id
+        baseTableName: borrows
+        constraintName: FKqa0ievnnunhbe234d49d59443
+        deferrable: false
+        initiallyDeferred: false
+        referencedColumnNames: id
+        referencedTableName: book_copies
+        validate: true
+
