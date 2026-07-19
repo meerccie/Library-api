@@ -3,6 +3,7 @@ package com.github.meerccie.library_api.borrow.service.implementation;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,6 +17,8 @@ import com.github.meerccie.library_api.borrow.repository.BorrowRepository;
 import com.github.meerccie.library_api.borrow.service.BorrowService;
 import com.github.meerccie.library_api.borrow.service.lookup.BorrowLookup;
 import com.github.meerccie.library_api.common.constant.BorrowStatus;
+import com.github.meerccie.library_api.common.constant.ErrorCode;
+import com.github.meerccie.library_api.common.exception.ApiException;
 import com.github.meerccie.library_api.member.entity.MemberEntity;
 import com.github.meerccie.library_api.member.service.lookup.MemberLookup;
 
@@ -42,16 +45,21 @@ public class BorrowServiceImpl implements BorrowService {
                 request.accessionNumber());
 
         if (bookCopy.isDamaged()) {
-            throw new IllegalStateException("Book copy is damaged.");
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    ErrorCode.INVALID_REQUEST,
+                    "Book copy is damaged.");
         }
 
         if (!bookCopy.isAvailable()) {
-            throw new IllegalStateException("Book copy is already borrowed.");
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    ErrorCode.INVALID_REQUEST,
+                    "Book copy is already borrowed.");
         }
 
         BorrowEntity borrow = borrowMapper.toEntity(member, bookCopy);
 
-        // Mark the copy as unavailable
         bookCopy.setAvailable(false);
 
         BorrowEntity savedBorrow = borrowRepository.save(borrow);
@@ -66,7 +74,10 @@ public class BorrowServiceImpl implements BorrowService {
         BorrowEntity borrow = borrowLookup.findBorrowEntityById(borrowId);
 
         if (borrow.getStatus() == BorrowStatus.RETURNED) {
-            throw new IllegalStateException("Book has already been returned.");
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    ErrorCode.INVALID_REQUEST,
+                    "Book has already been returned.");
         }
 
         borrow.setReturnDate(LocalDate.now());
