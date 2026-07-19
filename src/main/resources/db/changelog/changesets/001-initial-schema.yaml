@@ -264,4 +264,3 @@ databaseChangeLog:
         referencedColumnNames: id
         referencedTableName: book_copies
         validate: true
-

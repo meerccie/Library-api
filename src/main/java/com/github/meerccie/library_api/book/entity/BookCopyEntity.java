@@ -32,7 +32,12 @@ public class BookCopyEntity {
     private String accessionNumber;
 
     @Column(nullable = false)
-    private boolean damaged;
+    @Builder.Default
+    private boolean available = true;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private boolean damaged = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "book_id", nullable = false)

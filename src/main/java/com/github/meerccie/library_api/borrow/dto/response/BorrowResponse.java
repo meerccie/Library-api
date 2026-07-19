@@ -7,9 +7,9 @@ import com.github.meerccie.library_api.common.constant.BorrowStatus;
 public record BorrowResponse(
 
         Long id,
-        Long memberId,
+        String membershipNumber,
         String memberName,
-        Long bookId,
+        String bookCode,
         String bookTitle,
         String accessionNumber,
         LocalDate borrowDate,

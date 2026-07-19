@@ -24,8 +24,9 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BookResponse addBook(BookRequest request) {
-    BookEntity saved = bookRepository.save(
-            bookMapper.toEntity(request));
+    BookEntity book = bookMapper.toEntity(request);
+    book.setAuthor(authorLookup.findAuthorEntityById(request.authorId()));
+    BookEntity saved = bookRepository.save(book);
     return bookMapper.toResponse(saved);
     }
 

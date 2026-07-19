@@ -67,7 +67,13 @@ public class MemberServiceImpl implements MemberService {
     public void deleteMember(Long id) {
 
         memberLookup.validateExists(id);
-
         memberRepository.deleteById(id);
     }
+
+    @Override
+    public MemberResponse getMemberByMembershipNumber(String membershipNumber) {
+        MemberEntity member = memberLookup.findByMembershipNumber(membershipNumber);
+        return memberMapper.toResponse(member);
+    }
+
 }

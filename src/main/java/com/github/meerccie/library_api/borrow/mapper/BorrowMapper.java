@@ -25,15 +25,15 @@ public class BorrowMapper {
 
     public BorrowResponse toResponse(BorrowEntity borrow) {
         return new BorrowResponse(
-                borrow.getId(),
-                borrow.getMember().getId(),
-                borrow.getMember().getFullName(),
-                borrow.getBookCopy().getBook().getId(),
-                borrow.getBookCopy().getBook().getTitle(),
-                borrow.getBookCopy().getAccessionNumber(),
-                borrow.getBorrowDate(),
-                borrow.getDueDate(),
-                borrow.getStatus()
-        );
+    borrow.getId(),
+    borrow.getMember().getMembershipNumber(),
+    borrow.getMember().getFullName(),
+    borrow.getBookCopy().getBook().getBookCode(),
+    borrow.getBookCopy().getBook().getTitle(),
+    borrow.getBookCopy().getAccessionNumber(),
+    borrow.getBorrowDate(),
+    borrow.getDueDate(),
+    borrow.getStatus()
+);
     }
 }

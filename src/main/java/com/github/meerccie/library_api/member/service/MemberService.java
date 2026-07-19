@@ -16,4 +16,6 @@ public interface MemberService {
     MemberResponse updateMember(Long id, MemberRequest request);
 
     void deleteMember(Long id);
+
+    MemberResponse getMemberByMembershipNumber(String membershipNumber);
 }

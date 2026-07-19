@@ -106,9 +106,6 @@
                     <propertyFile>
                         src/main/resources/liquibase.properties
                     </propertyFile>
-                    <diffChangeLogFile>
-                        src/main/resources/db/changelog/changesets/001-initial-schema.yaml
-                    </diffChangeLogFile>
                 </configuration>
 
                 <dependencies>

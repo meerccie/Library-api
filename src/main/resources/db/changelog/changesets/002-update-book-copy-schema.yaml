@@ -1,0 +1,14 @@
+databaseChangeLog:
+- changeSet:
+    id: 1784448385046-1
+    author: amher (generated)
+    changes:
+    - addColumn:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+            name: available
+            type: BOOLEAN
+        tableName: book_copies
+
